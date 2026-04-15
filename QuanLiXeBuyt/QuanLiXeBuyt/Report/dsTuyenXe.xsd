@@ -1,0 +1,33 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<xs:schema id="dsTuyenXe" targetNamespace="http://tempuri.org/dsTuyenXe.xsd" xmlns:mstns="http://tempuri.org/dsTuyenXe.xsd" xmlns="http://tempuri.org/dsTuyenXe.xsd" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata" xmlns:msprop="urn:schemas-microsoft-com:xml-msprop" attributeFormDefault="qualified" elementFormDefault="qualified">
+  <xs:annotation>
+    <xs:appinfo source="urn:schemas-microsoft-com:xml-msdatasource">
+      <DataSource DefaultConnectionIndex="0" FunctionsComponentName="QueriesTableAdapter" Modifier="AutoLayout, AnsiClass, Class, Public" SchemaSerializationMode="IncludeSchema" xmlns="urn:schemas-microsoft-com:xml-msdatasource">
+        <Connections />
+        <Tables />
+        <Sources />
+      </DataSource>
+    </xs:appinfo>
+  </xs:annotation>
+  <xs:element name="dsTuyenXe" msdata:IsDataSet="true" msdata:UseCurrentLocale="true" msprop:Generator_UserDSName="dsTuyenXe" msprop:EnableTableAdapterManager="true" msprop:Generator_DataSetName="dsTuyenXe">
+    <xs:complexType>
+      <xs:choice minOccurs="0" maxOccurs="unbounded">
+        <xs:element name="dtTuyenXe" msprop:Generator_RowEvHandlerName="dtTuyenXeRowChangeEventHandler" msprop:Generator_RowDeletedName="dtTuyenXeRowDeleted" msprop:Generator_RowDeletingName="dtTuyenXeRowDeleting" msprop:Generator_RowEvArgName="dtTuyenXeRowChangeEvent" msprop:Generator_TablePropName="dtTuyenXe" msprop:Generator_RowChangedName="dtTuyenXeRowChanged" msprop:Generator_UserTableName="dtTuyenXe" msprop:Generator_RowChangingName="dtTuyenXeRowChanging" msprop:Generator_RowClassName="dtTuyenXeRow" msprop:Generator_TableClassName="dtTuyenXeDataTable" msprop:Generator_TableVarName="tabledtTuyenXe">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="MaTuyen" msprop:Generator_ColumnPropNameInTable="MaTuyenColumn" msprop:Generator_ColumnPropNameInRow="MaTuyen" msprop:Generator_UserColumnName="MaTuyen" msprop:Generator_ColumnVarNameInTable="columnMaTuyen" type="xs:string" />
+              <xs:element name="TenTuyen" msprop:Generator_ColumnPropNameInTable="TenTuyenColumn" msprop:Generator_ColumnPropNameInRow="TenTuyen" msprop:Generator_UserColumnName="TenTuyen" msprop:Generator_ColumnVarNameInTable="columnTenTuyen" type="xs:string" minOccurs="0" />
+              <xs:element name="DiemDau" msprop:Generator_ColumnPropNameInTable="DiemDauColumn" msprop:Generator_ColumnPropNameInRow="DiemDau" msprop:Generator_UserColumnName="DiemDau" msprop:Generator_ColumnVarNameInTable="columnDiemDau" type="xs:string" minOccurs="0" />
+              <xs:element name="DiemCuoi" msprop:Generator_ColumnPropNameInTable="DiemCuoiColumn" msprop:Generator_ColumnPropNameInRow="DiemCuoi" msprop:Generator_UserColumnName="DiemCuoi" msprop:Generator_ColumnVarNameInTable="columnDiemCuoi" type="xs:string" minOccurs="0" />
+              <xs:element name="GiaVe" msprop:Generator_UserColumnName="GiaVe" msprop:Generator_ColumnPropNameInTable="GiaVeColumn" msprop:Generator_ColumnPropNameInRow="GiaVe" msprop:Generator_ColumnVarNameInTable="columnGiaVe" type="xs:int" minOccurs="0" />
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+      </xs:choice>
+    </xs:complexType>
+    <xs:unique name="Constraint1" msdata:PrimaryKey="true">
+      <xs:selector xpath=".//mstns:dtTuyenXe" />
+      <xs:field xpath="mstns:MaTuyen" />
+    </xs:unique>
+  </xs:element>
+</xs:schema>

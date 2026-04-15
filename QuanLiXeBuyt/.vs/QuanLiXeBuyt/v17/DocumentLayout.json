@@ -1,0 +1,77 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "D:\\CONG NGHE THONG TIN\\L\u1EADp tr\u00ECnh qu\u1EA3n l\u00FD\\\u0110\u1ED3 \u00E1n c\u00E1 nh\u00E2n(update)\\Giai \u0111o\u1EA1n 9\\QuanLiXeBuyt\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{0004E831-312B-4776-8D01-D0D49A276FA3}|QuanLiXeBuyt\\QuanLiXeBuyt.csproj|d:\\cong nghe thong tin\\l\u1EADp tr\u00ECnh qu\u1EA3n l\u00FD\\\u0111\u1ED3 \u00E1n c\u00E1 nh\u00E2n(update)\\giai \u0111o\u1EA1n 9\\quanlixebuyt\\quanlixebuyt\\giaodien\\ucvexe.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{0004E831-312B-4776-8D01-D0D49A276FA3}|QuanLiXeBuyt\\QuanLiXeBuyt.csproj|solutionrelative:quanlixebuyt\\giaodien\\ucvexe.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0004E831-312B-4776-8D01-D0D49A276FA3}|QuanLiXeBuyt\\QuanLiXeBuyt.csproj|d:\\cong nghe thong tin\\l\u1EADp tr\u00ECnh qu\u1EA3n l\u00FD\\\u0111\u1ED3 \u00E1n c\u00E1 nh\u00E2n(update)\\giai \u0111o\u1EA1n 9\\quanlixebuyt\\quanlixebuyt\\giaodien\\ucvexe.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
+      "RelativeMoniker": "D:0:0:{0004E831-312B-4776-8D01-D0D49A276FA3}|QuanLiXeBuyt\\QuanLiXeBuyt.csproj|solutionrelative:quanlixebuyt\\giaodien\\ucvexe.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0004E831-312B-4776-8D01-D0D49A276FA3}|QuanLiXeBuyt\\QuanLiXeBuyt.csproj|D:\\CONG NGHE THONG TIN\\L\u1EADp tr\u00ECnh qu\u1EA3n l\u00FD\\\u0110\u1ED3 \u00E1n c\u00E1 nh\u00E2n(update)\\Giai \u0111o\u1EA1n 9\\QuanLiXeBuyt\\quanlixebuyt\\giaodien\\frmchinh.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
+      "RelativeMoniker": "D:0:0:{0004E831-312B-4776-8D01-D0D49A276FA3}|QuanLiXeBuyt\\QuanLiXeBuyt.csproj|solutionrelative:quanlixebuyt\\giaodien\\frmchinh.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 2,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:128:0:{75188d03-9892-4ae2-abf1-207126247ce5}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{1c4feeaa-4718-4aa9-859d-94ce25d182ba}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "ucVeXe.cs",
+              "DocumentMoniker": "D:\\CONG NGHE THONG TIN\\L\u1EADp tr\u00ECnh qu\u1EA3n l\u00FD\\\u0110\u1ED3 \u00E1n c\u00E1 nh\u00E2n(update)\\Giai \u0111o\u1EA1n 9\\QuanLiXeBuyt\\QuanLiXeBuyt\\giaodien\\ucVeXe.cs",
+              "RelativeDocumentMoniker": "QuanLiXeBuyt\\giaodien\\ucVeXe.cs",
+              "ToolTip": "D:\\CONG NGHE THONG TIN\\L\u1EADp tr\u00ECnh qu\u1EA3n l\u00FD\\\u0110\u1ED3 \u00E1n c\u00E1 nh\u00E2n(update)\\Giai \u0111o\u1EA1n 9\\QuanLiXeBuyt\\QuanLiXeBuyt\\giaodien\\ucVeXe.cs",
+              "RelativeToolTip": "QuanLiXeBuyt\\giaodien\\ucVeXe.cs",
+              "ViewState": "AgIAAKEAAAAAAAAAAAAAwBoBAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-15T19:30:57.436Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "ucVeXe.cs [Design]",
+              "DocumentMoniker": "D:\\CONG NGHE THONG TIN\\L\u1EADp tr\u00ECnh qu\u1EA3n l\u00FD\\\u0110\u1ED3 \u00E1n c\u00E1 nh\u00E2n(update)\\Giai \u0111o\u1EA1n 9\\QuanLiXeBuyt\\QuanLiXeBuyt\\giaodien\\ucVeXe.cs",
+              "RelativeDocumentMoniker": "QuanLiXeBuyt\\giaodien\\ucVeXe.cs",
+              "ToolTip": "D:\\CONG NGHE THONG TIN\\L\u1EADp tr\u00ECnh qu\u1EA3n l\u00FD\\\u0110\u1ED3 \u00E1n c\u00E1 nh\u00E2n(update)\\Giai \u0111o\u1EA1n 9\\QuanLiXeBuyt\\QuanLiXeBuyt\\giaodien\\ucVeXe.cs [Design]",
+              "RelativeToolTip": "QuanLiXeBuyt\\giaodien\\ucVeXe.cs [Design]",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-15T19:29:53.366Z",
+              "EditorCaption": " [Design]"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "frmChinh.cs [Design]",
+              "DocumentMoniker": "D:\\CONG NGHE THONG TIN\\L\u1EADp tr\u00ECnh qu\u1EA3n l\u00FD\\\u0110\u1ED3 \u00E1n c\u00E1 nh\u00E2n(update)\\Giai \u0111o\u1EA1n 9\\QuanLiXeBuyt\\QuanLiXeBuyt\\giaodien\\frmChinh.cs",
+              "RelativeDocumentMoniker": "QuanLiXeBuyt\\giaodien\\frmChinh.cs",
+              "ToolTip": "D:\\CONG NGHE THONG TIN\\L\u1EADp tr\u00ECnh qu\u1EA3n l\u00FD\\\u0110\u1ED3 \u00E1n c\u00E1 nh\u00E2n(update)\\Giai \u0111o\u1EA1n 9\\QuanLiXeBuyt\\QuanLiXeBuyt\\giaodien\\frmChinh.cs [Design]",
+              "RelativeToolTip": "QuanLiXeBuyt\\giaodien\\frmChinh.cs [Design]",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-14T18:30:46.148Z",
+              "EditorCaption": " [Design]"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
