@@ -1,16 +1,17 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Data;
-using System.Drawing;
-using System.Linq;
-using System.Windows.Forms;
-using GMap.NET;
+﻿using GMap.NET;
 using GMap.NET.MapProviders;
 using GMap.NET.WindowsForms;
 using GMap.NET.WindowsForms.Markers;
 using Microsoft.EntityFrameworkCore;
 using QuanLiXeBuyt.Models;
+using QuanLiXeBuyt.NghiepVu;
 using QuanLiXeBuyt.Report;
+using System;
+using System.Collections.Generic;
+using System.Data;
+using System.Drawing;
+using System.Linq;
+using System.Windows.Forms;
 
 namespace QuanLiXeBuyt.GiaoDien
 {
@@ -48,14 +49,13 @@ namespace QuanLiXeBuyt.GiaoDien
         {
             using (var db = new BusContext())
             {
-                // Lấy danh sách trạm dừng để đổ vào ComboBox
                 var dsTram = db.Stops.Select(s => new { s.StopId, s.StopName }).ToList();
 
                 cboTramDau.DataSource = dsTram;
                 cboTramDau.DisplayMember = "StopName";
                 cboTramDau.ValueMember = "StopId";
 
-                cboTramCuoi.DataSource = dsTram.ToList(); // Tạo bản sao cho combo còn lại
+                cboTramCuoi.DataSource = dsTram.ToList(); 
                 cboTramCuoi.DisplayMember = "StopName";
                 cboTramCuoi.ValueMember = "StopId";
             }
@@ -65,7 +65,6 @@ namespace QuanLiXeBuyt.GiaoDien
         {
             using (var db = new BusContext())
             {
-                // Sử dụng Include để lấy thông tin từ bảng Stops mà không cần viết câu JOIN SQL
                 var dsTuyen = db.Routes
                     .Include(r => r.StartStop)
                     .Include(r => r.EndStop)
@@ -98,13 +97,12 @@ namespace QuanLiXeBuyt.GiaoDien
                 {
                     QuanLiXeBuyt.Models.Route moi = new QuanLiXeBuyt.Models.Route
                     {
-                        RouteId = txtMaTuyen.Text.Trim(), // Kiểu string khớp với VARCHAR(10)
+                        RouteId = txtMaTuyen.Text.Trim(), 
                         RouteName = txtTenTuyen.Text.Trim(),
                         BaseFare = int.TryParse(txtGiaVe.Text, out int fare) ? fare : 0,
                         StartStopId = (int)cboTramDau.SelectedValue,
                         EndStopId = (int)cboTramCuoi.SelectedValue
                     };
-
                     db.Routes.Add(moi);
                     db.SaveChanges();
                     MessageBox.Show("Thêm tuyến thành công!");
@@ -137,52 +135,69 @@ namespace QuanLiXeBuyt.GiaoDien
         }
         private void btnXoaTram_Click(object sender, EventArgs e)
         {
-            // 1. Kiểm tra xem người dùng đã chọn tuyến nào từ DataGridView chưa
             if (string.IsNullOrEmpty(tuyenID_DangChon))
             {
-                MessageBox.Show("Vui lòng chọn tuyến xe cần xóa trong bảng trước!");
+                MessageBox.Show("Vui lòng chọn tuyến xe cần xóa!");
                 return;
             }
 
-            // 2. Xác nhận lại với người dùng trước khi thực hiện xóa vĩnh viễn
-            DialogResult dr = MessageBox.Show($"Bạn có chắc chắn muốn xóa tuyến xe {tuyenID_DangChon} không?",
-                                             "Xác nhận xóa", MessageBoxButtons.YesNo, MessageBoxIcon.Warning);
+            DialogResult confirm = MessageBox.Show(
+                $"Bạn có chắc muốn xóa tuyến {tuyenID_DangChon}?",
+                "Xác nhận",
+                MessageBoxButtons.YesNo,
+                MessageBoxIcon.Warning
+            );
 
-            if (dr == DialogResult.Yes)
+            if (confirm != DialogResult.Yes) return;
+
+            string inputPass = Microsoft.VisualBasic.Interaction.InputBox(
+                "Nhập mật khẩu để xác nhận xóa:",
+                "Xác thực",
+                ""
+            );
+
+            if (string.IsNullOrEmpty(inputPass))
             {
-                using (var db = new BusContext())
+                MessageBox.Show("Bạn chưa nhập mật khẩu!");
+                return;
+            }
+
+            using (var db = new BusContext())
+            {
+                var user = db.Users.FirstOrDefault(u => u.Username == PhanQuyen.Username);
+
+                if (user == null)
                 {
-                    try
+                    MessageBox.Show("Không xác định được người dùng!");
+                    return;
+                }
+
+                bool isCorrect = BCrypt.Net.BCrypt.Verify(inputPass, user.Password);
+
+                if (!isCorrect)
+                {
+                    MessageBox.Show("Mật khẩu không đúng!");
+                    return;
+                }
+
+                try
+                {
+                    var tuyen = db.Routes.Find(tuyenID_DangChon);
+
+                    if (tuyen != null)
                     {
-                        // 3. Tìm đối tượng tuyến xe trong Database
-                        var tuyen = db.Routes.Find(tuyenID_DangChon);
+                        db.Routes.Remove(tuyen);
+                        db.SaveChanges();
 
-                        if (tuyen != null)
-                        {
-                            // 4. Thực hiện xóa
-                            db.Routes.Remove(tuyen);
-                            db.SaveChanges();
+                        MessageBox.Show("Xóa tuyến thành công!");
 
-                            MessageBox.Show("Xóa tuyến xe thành công!");
-
-                            // 5. Làm mới lại giao diện
-                            LoadDataTuyen();
-
-                            // Reset thông tin trên các TextBox
-                            txtMaTuyen.Clear();
-                            txtTenTuyen.Clear();
-                            txtGiaVe.Clear();
-                            tuyenID_DangChon = "";
-
-                            // Xóa đường vẽ trên bản đồ
-                            routeOverlay.Routes.Clear();
-                            routeOverlay.Markers.Clear();
-                        }
+                        LoadDataTuyen();
+                        ResetForm();
                     }
-                    catch (Exception ex)
-                    {
-                        MessageBox.Show("Không thể xóa tuyến này vì đang có dữ liệu phân công hoặc lộ trình liên quan!\nChi tiết: " + ex.Message);
-                    }
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show("Không thể xóa!\n" + ex.Message);
                 }
             }
         }
@@ -211,10 +226,9 @@ namespace QuanLiXeBuyt.GiaoDien
 
             using (var db = new BusContext())
             {
-                // Chuyển string sang int để khớp với kiểu dữ liệu của StopID trong DB
                 if (int.TryParse(startStopID, out int id1) && int.TryParse(endStopID, out int id2))
                 {
-                    var s1 = db.Stops.Find(id1); // Tìm theo ID kiểu int
+                    var s1 = db.Stops.Find(id1); 
                     var s2 = db.Stops.Find(id2);
 
                     if (s1 != null && s2 != null && s1.Latitude.HasValue && s1.Longitude.HasValue
@@ -223,25 +237,20 @@ namespace QuanLiXeBuyt.GiaoDien
                         PointLatLng p1 = new PointLatLng(s1.Latitude.Value, s1.Longitude.Value);
                         PointLatLng p2 = new PointLatLng(s2.Latitude.Value, s2.Longitude.Value);
 
-                        // Tạo danh sách các điểm cho đường thẳng
                         List<PointLatLng> points = new List<PointLatLng> { p1, p2 };
-
-                        // GMapRoute cần danh sách điểm và tên route
                         GMapRoute route = new GMapRoute(points, "Tuyến đường");
                         route.Stroke = new Pen(Color.Red, 3);
 
                         routeOverlay.Routes.Add(route);
 
-                        // Thêm marker để dễ nhìn thấy điểm đầu và cuối
                         routeOverlay.Markers.Add(new GMap.NET.WindowsForms.Markers.GMarkerGoogle(p1, GMap.NET.WindowsForms.Markers.GMarkerGoogleType.green_pushpin));
                         routeOverlay.Markers.Add(new GMap.NET.WindowsForms.Markers.GMarkerGoogle(p2, GMap.NET.WindowsForms.Markers.GMarkerGoogleType.red_pushpin));
 
-                        // Tự động điều chỉnh bản đồ để hiển thị toàn bộ tuyến đường
                         mapTuyen.SetZoomToFitRect(new RectLatLng(
-                            Math.Max(p1.Lat, p2.Lat), // Lat trên
-                            Math.Min(p1.Lng, p2.Lng), // Lng trái
-                            Math.Abs(p1.Lng - p2.Lng), // Chiều rộng
-                            Math.Abs(p1.Lat - p2.Lat)  // Chiều cao
+                            Math.Max(p1.Lat, p2.Lat), 
+                            Math.Min(p1.Lng, p2.Lng), 
+                            Math.Abs(p1.Lng - p2.Lng),
+                            Math.Abs(p1.Lat - p2.Lat) 
                         ));
 
                     }
@@ -260,7 +269,6 @@ namespace QuanLiXeBuyt.GiaoDien
         }
         private void btnThongKe_Click(object sender, EventArgs e)
         {
-            // Mở form thống kê
             frmThongKe frm = new frmThongKe();
             frm.ShowDialog();
         }
@@ -274,6 +282,7 @@ namespace QuanLiXeBuyt.GiaoDien
             txtMaTuyen.Clear();
             txtTenTuyen.Clear();
             txtGiaVe.Clear();
+            txtTimKiem.Clear();
             cboTramDau.SelectedIndex = -1;
             cboTramCuoi.SelectedIndex = -1;
             tuyenID_DangChon = "";
@@ -296,7 +305,7 @@ namespace QuanLiXeBuyt.GiaoDien
                 var ketQua = db.Routes
                     .Include(r => r.StartStop)
                     .Include(r => r.EndStop)
-                    .Where(r => r.RouteId.Contains(maTuyen)) // tìm gần đúng
+                    .Where(r => r.RouteId.Contains(maTuyen)) 
                     .Select(r => new
                     {
                         r.RouteId,

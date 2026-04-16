@@ -1,9 +1,9 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Data;
-using System.Linq; // Để sử dụng LINQ (Join, ToList, Find,...)
+using System.Linq; 
 using System.Windows.Forms;
-using QuanLiXeBuyt.Models; // Sử dụng bộ Model EF Core
+using QuanLiXeBuyt.Models; 
 
 namespace QuanLiXeBuyt.GiaoDien
 {
@@ -20,22 +20,18 @@ namespace QuanLiXeBuyt.GiaoDien
         {
             using (var db = new BusContext())
             {
-                // Load Tuyến xe
                 cboTuyenXe.DataSource = db.Routes.ToList();
                 cboTuyenXe.DisplayMember = "RouteName";
                 cboTuyenXe.ValueMember = "RouteId";
 
-                // Load Xe Bus (Chỉ lấy xe đang 'Sẵn sàng')
                 cboXeBus.DataSource = db.Buses.Where(b => b.Status == "Sẵn sàng").ToList();
                 cboXeBus.DisplayMember = "LicensePlate";
                 cboXeBus.ValueMember = "BusId";
 
-                // Load Tài xế (RoleID = 3)
                 cboTaiXe.DataSource = db.Users.Where(u => u.RoleId == 3).ToList();
                 cboTaiXe.DisplayMember = "FullName";
                 cboTaiXe.ValueMember = "UserId";
 
-                // Giả sử cboCaTruc bạn đã thêm Item thủ công: "Sáng", "Chiều"
             }
         }
 
@@ -61,7 +57,6 @@ namespace QuanLiXeBuyt.GiaoDien
 
                 dgvPhanCong.DataSource = query.ToList();
 
-                // Ẩn cột ID và cột Shift gốc
                 if (dgvPhanCong.Columns["AssignmentId"] != null) dgvPhanCong.Columns["AssignmentId"].Visible = false;
                 if (dgvPhanCong.Columns["Shift"] != null) dgvPhanCong.Columns["Shift"].Visible = false;
 

@@ -56,19 +56,19 @@
             <TablixBody>
               <TablixColumns>
                 <TablixColumn>
-                  <Width>1.40451in</Width>
+                  <Width>2.10451in</Width>
                 </TablixColumn>
                 <TablixColumn>
-                  <Width>1.59201in</Width>
+                  <Width>2.29201in</Width>
                 </TablixColumn>
                 <TablixColumn>
-                  <Width>1.24479in</Width>
+                  <Width>1.94479in</Width>
                 </TablixColumn>
                 <TablixColumn>
-                  <Width>1.25868in</Width>
+                  <Width>1.95868in</Width>
                 </TablixColumn>
                 <TablixColumn>
-                  <Width>1in</Width>
+                  <Width>1.7in</Width>
                 </TablixColumn>
               </TablixColumns>
               <TablixRows>
@@ -424,10 +424,10 @@
               </TablixMembers>
             </TablixRowHierarchy>
             <DataSetName>DatasetTuyenXe</DataSetName>
-            <Top>2.66417in</Top>
-            <Left>0.78869in</Left>
+            <Top>2.67806in</Top>
+            <Left>0.32571in</Left>
             <Height>0.63666in</Height>
-            <Width>6.49999in</Width>
+            <Width>10in</Width>
             <Style>
               <Border>
                 <Style>Solid</Style>
@@ -452,6 +452,7 @@
                 <Style>Solid</Style>
                 <Width>1pt</Width>
               </RightBorder>
+              <TextAlign>Center</TextAlign>
             </Style>
           </Tablix>
           <Textbox Name="Textbox4">
@@ -475,8 +476,10 @@
               </Paragraph>
             </Paragraphs>
             <rd:DefaultName>Textbox4</rd:DefaultName>
+            <Top>0.01389in</Top>
+            <Left>0.32571in</Left>
             <Height>0.4375in</Height>
-            <Width>7.91667in</Width>
+            <Width>10in</Width>
             <ZIndex>1</ZIndex>
             <Style>
               <Border>
@@ -503,8 +506,8 @@
               </Paragraph>
             </Paragraphs>
             <rd:DefaultName>Textbox7</rd:DefaultName>
-            <Top>1.04389in</Top>
-            <Left>0.07168in</Left>
+            <Top>1.05778in</Top>
+            <Left>0.39739in</Left>
             <Height>0.25in</Height>
             <Width>1in</Width>
             <ZIndex>2</ZIndex>
@@ -533,8 +536,8 @@
               </Paragraph>
             </Paragraphs>
             <rd:DefaultName>Textbox10</rd:DefaultName>
-            <Top>1.44666in</Top>
-            <Left>0.07168in</Left>
+            <Top>1.46055in</Top>
+            <Left>0.39739in</Left>
             <Height>0.25in</Height>
             <Width>1.0625in</Width>
             <ZIndex>3</ZIndex>
@@ -563,8 +566,8 @@
               </Paragraph>
             </Paragraphs>
             <rd:DefaultName>Textbox11</rd:DefaultName>
-            <Top>1.04389in</Top>
-            <Left>2.4814in</Left>
+            <Top>1.05778in</Top>
+            <Left>2.80711in</Left>
             <Height>0.25in</Height>
             <Width>1.125in</Width>
             <ZIndex>4</ZIndex>
@@ -593,8 +596,8 @@
               </Paragraph>
             </Paragraphs>
             <rd:DefaultName>Textbox7</rd:DefaultName>
-            <Top>1.43277in</Top>
-            <Left>2.4814in</Left>
+            <Top>1.44666in</Top>
+            <Left>2.80711in</Left>
             <Height>0.25in</Height>
             <Width>1.125in</Width>
             <ZIndex>5</ZIndex>
@@ -623,10 +626,10 @@
               </Paragraph>
             </Paragraphs>
             <rd:DefaultName>Textbox13</rd:DefaultName>
-            <Top>1.04389in</Top>
-            <Left>1.14112in</Left>
+            <Top>1.05778in</Top>
+            <Left>1.46683in</Left>
             <Height>0.25in</Height>
-            <Width>0.2634in</Width>
+            <Width>1.0625in</Width>
             <ZIndex>6</ZIndex>
             <Style>
               <Border>
@@ -655,8 +658,8 @@
               </Paragraph>
             </Paragraphs>
             <rd:DefaultName>Textbox15</rd:DefaultName>
-            <Top>1.44666in</Top>
-            <Left>1.20362in</Left>
+            <Top>1.46055in</Top>
+            <Left>1.52933in</Left>
             <Height>0.25in</Height>
             <Width>1in</Width>
             <ZIndex>7</ZIndex>
@@ -685,8 +688,8 @@
               </Paragraph>
             </Paragraphs>
             <rd:DefaultName>Textbox15</rd:DefaultName>
-            <Top>1.43277in</Top>
-            <Left>3.72223in</Left>
+            <Top>1.44666in</Top>
+            <Left>4.04794in</Left>
             <Height>0.25in</Height>
             <Width>1in</Width>
             <ZIndex>8</ZIndex>
@@ -715,8 +718,8 @@
               </Paragraph>
             </Paragraphs>
             <rd:DefaultName>Textbox15</rd:DefaultName>
-            <Top>1.04389in</Top>
-            <Left>3.72223in</Left>
+            <Top>1.05778in</Top>
+            <Left>4.04794in</Left>
             <Height>0.25in</Height>
             <Width>1in</Width>
             <ZIndex>9</ZIndex>
@@ -1083,10 +1086,10 @@
               </Style>
             </ChartNoDataMessage>
             <DataSetName>DatasetTuyenXe</DataSetName>
-            <Top>0.50694in</Top>
-            <Left>4.91667in</Left>
+            <Top>0.52083in</Top>
+            <Left>5.24238in</Left>
             <Height>2in</Height>
-            <Width>3in</Width>
+            <Width>5.08333in</Width>
             <ZIndex>10</ZIndex>
             <Style>
               <Border>
@@ -1098,10 +1101,15 @@
             </Style>
           </Chart>
         </ReportItems>
-        <Height>3.30083in</Height>
-        <Style />
+        <Height>3.31472in</Height>
+        <Style>
+          <Border>
+            <Style>None</Style>
+            <Width>20pt</Width>
+          </Border>
+        </Style>
       </Body>
-      <Width>8.91194in</Width>
+      <Width>10.78869in</Width>
       <Page>
         <LeftMargin>1in</LeftMargin>
         <RightMargin>1in</RightMargin>

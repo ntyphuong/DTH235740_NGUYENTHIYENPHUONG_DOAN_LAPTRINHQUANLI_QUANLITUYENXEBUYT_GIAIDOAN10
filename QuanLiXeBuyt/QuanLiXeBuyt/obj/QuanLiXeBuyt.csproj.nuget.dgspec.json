@@ -1,17 +1,17 @@
 {
   "format": 1,
   "restore": {
-    "D:\\CONG NGHE THONG TIN\\Lập trình quản lý\\Đồ án cá nhân(update)\\Giai đoạn 9\\quanLiXeBuyt\\QuanLiXeBuyt\\QuanLiXeBuyt.csproj": {}
+    "D:\\CONG NGHE THONG TIN\\Lập trình quản lý\\Đồ án cá nhân(update)\\Giai đoạn 10\\QuanLiXeBuyt\\QuanLiXeBuyt\\QuanLiXeBuyt.csproj": {}
   },
   "projects": {
-    "D:\\CONG NGHE THONG TIN\\Lập trình quản lý\\Đồ án cá nhân(update)\\Giai đoạn 9\\quanLiXeBuyt\\QuanLiXeBuyt\\QuanLiXeBuyt.csproj": {
+    "D:\\CONG NGHE THONG TIN\\Lập trình quản lý\\Đồ án cá nhân(update)\\Giai đoạn 10\\QuanLiXeBuyt\\QuanLiXeBuyt\\QuanLiXeBuyt.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "D:\\CONG NGHE THONG TIN\\Lập trình quản lý\\Đồ án cá nhân(update)\\Giai đoạn 9\\quanLiXeBuyt\\QuanLiXeBuyt\\QuanLiXeBuyt.csproj",
+        "projectUniqueName": "D:\\CONG NGHE THONG TIN\\Lập trình quản lý\\Đồ án cá nhân(update)\\Giai đoạn 10\\QuanLiXeBuyt\\QuanLiXeBuyt\\QuanLiXeBuyt.csproj",
         "projectName": "QuanLiXeBuyt",
-        "projectPath": "D:\\CONG NGHE THONG TIN\\Lập trình quản lý\\Đồ án cá nhân(update)\\Giai đoạn 9\\quanLiXeBuyt\\QuanLiXeBuyt\\QuanLiXeBuyt.csproj",
+        "projectPath": "D:\\CONG NGHE THONG TIN\\Lập trình quản lý\\Đồ án cá nhân(update)\\Giai đoạn 10\\QuanLiXeBuyt\\QuanLiXeBuyt\\QuanLiXeBuyt.csproj",
         "packagesPath": "C:\\Users\\LEGION 5 PRO\\.nuget\\packages\\",
-        "outputPath": "D:\\CONG NGHE THONG TIN\\Lập trình quản lý\\Đồ án cá nhân(update)\\Giai đoạn 9\\quanLiXeBuyt\\QuanLiXeBuyt\\obj\\",
+        "outputPath": "D:\\CONG NGHE THONG TIN\\Lập trình quản lý\\Đồ án cá nhân(update)\\Giai đoạn 10\\QuanLiXeBuyt\\QuanLiXeBuyt\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"

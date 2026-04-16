@@ -31,9 +31,11 @@ namespace QuanLiXeBuyt.GiaoDien
             {
                 btnNhanVien.Enabled = false;
                 btnPhanCongCaTruc.Enabled = false;
+                btnVeXe.Enabled = false;
+                btnDoanhThu.Enabled = false;
 
-                btnQuanLiTuyenXe.Enabled = true;
                 btnQuanLiXe.Enabled = true;
+                btnQuanLiTuyenXe.Enabled = true;
                 btnTramDung.Enabled = true;
             }
 
@@ -65,15 +67,12 @@ namespace QuanLiXeBuyt.GiaoDien
         {
             using (var db = new BusContext())
             {
-                // Dùng LINQ lấy danh sách trạm dừng thay cho SQL string
-                // Lưu ý: Tên bảng 'Stops' phải khớp với tên Class trong thư mục Models
                 var listStops = db.Stops.ToList();
 
                 GMapOverlay markersOverlay = new GMapOverlay("tram_dung");
 
                 foreach (var stop in listStops)
                 {
-                    // Truy cập trực tiếp qua thuộc tính của Object (không dùng row["..."])
                     double lat = Convert.ToDouble(stop.Latitude);
                     double lng = Convert.ToDouble(stop.Longitude);
                     string tenTram = stop.StopName;
@@ -104,16 +103,6 @@ namespace QuanLiXeBuyt.GiaoDien
             pnlNoiDung.Controls.Clear();
             uc.Dock = DockStyle.Fill;
             pnlNoiDung.Controls.Add(uc);
-        }
-
-        private void pnlChucNang_Paint(object sender, PaintEventArgs e)
-        {
-
-        }
-
-        private void pnlNoiDung_Paint(object sender, PaintEventArgs e)
-        {
-
         }
 
         private void btnTrangChu_Click(object sender, EventArgs e)
@@ -172,7 +161,6 @@ namespace QuanLiXeBuyt.GiaoDien
 
             if (dr == DialogResult.Yes)
             {
-                // Reset thông tin phân quyền trước khi thoát
                 PhanQuyen.LogOut();
 
                 this.Hide();
@@ -180,6 +168,19 @@ namespace QuanLiXeBuyt.GiaoDien
                 login.ShowDialog();
                 this.Close();
             }
+        }
+        private void pnlChucNang_Paint(object sender, PaintEventArgs e)
+        {
+
+        }
+
+        private void pnlNoiDung_Paint(object sender, PaintEventArgs e)
+        {
+
+        }
+        private void label2_Click(object sender, EventArgs e)
+        {
+
         }
     }
 }

@@ -79,7 +79,6 @@ namespace QuanLiXeBuyt.GiaoDien
             {
                 try
                 {
-                    // 1. Kiểm tra/Tạo User (Khách hàng)
                     var user = db.Users.FirstOrDefault(u => u.Username == sdt);
                     if (user == null)
                     {
@@ -101,7 +100,6 @@ namespace QuanLiXeBuyt.GiaoDien
                         db.SaveChanges();
                     }
 
-                    // 2. Tạo đối tượng Ticket
                     string maVe = "BUS" + DateTime.Now.ToString("yyyyMMddHHmmss");
 
                     string qrData = $"MaVe:{maVe}|Ten:{hoTen}|Loai:{cboLoaiVe.Text}|HetHan:{dtpHanSuDung.Value:dd/MM/yyyy}";
@@ -111,15 +109,12 @@ namespace QuanLiXeBuyt.GiaoDien
                         Qrcode = maVe,
                         TypeId = (int)cboLoaiVe.SelectedValue,
                         UserId = user.UserId,
-                        // Chuyển DateTime sang DateOnly cho MySQL Date
                         ExpiryDate = DateOnly.FromDateTime(dtpHanSuDung.Value),
                         IsActive = true
                     };
 
                     db.Tickets.Add(ticket);
                     db.SaveChanges();
-
-                    // 3. Tạo QR Code hiển thị
                     TaoQRCode(qrData);
 
                     MessageBox.Show("Xuất vé thành công!");
@@ -181,8 +176,6 @@ namespace QuanLiXeBuyt.GiaoDien
                 MessageBox.Show("Vui lòng chọn vé cần sửa!");
                 return;
             }
-
-            // Lấy ID từ Anonymous Type trong DataGridView
             int ticketID = (int)dgvDanhSachVe.CurrentRow.Cells["TicketId"].Value;
 
             if (MessageBox.Show("Xác nhận cập nhật vé?", "Xác nhận", MessageBoxButtons.YesNo) == DialogResult.No)

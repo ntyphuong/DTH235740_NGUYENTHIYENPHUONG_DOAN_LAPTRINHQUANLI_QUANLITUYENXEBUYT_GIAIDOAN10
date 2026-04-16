@@ -39,7 +39,7 @@ namespace QuanLiXeBuyt.GiaoDien
             using (var db = new BusContext())
             {
                 var dsXe = db.Buses
-                    .Include(b => b.Route) // Liên kết bảng Routes
+                    .Include(b => b.Route) 
                     .Select(b => new
                     {
                         b.BusId,
@@ -53,7 +53,6 @@ namespace QuanLiXeBuyt.GiaoDien
 
                 dgvXeBus.DataSource = dsXe;
 
-                // Ẩn các cột không cần thiết
                 if (dgvXeBus.Columns["ImagePath"] != null) dgvXeBus.Columns["ImagePath"].Visible = false;
                 if (dgvXeBus.Columns["RouteId"] != null) dgvXeBus.Columns["RouteId"].Visible = false;
                 if (dgvXeBus.Columns["BusId"] != null) dgvXeBus.Columns["BusId"].Visible = false;
@@ -138,7 +137,6 @@ namespace QuanLiXeBuyt.GiaoDien
             {
                 try
                 {
-                    // Tìm xe trong DB (Lưu ý: Nếu BusId của bạn là int thì dùng int.Parse)
                     var id = int.Parse(xeID_DangChon);
                     var xe = db.Buses.Find(id);
 
@@ -169,7 +167,6 @@ namespace QuanLiXeBuyt.GiaoDien
                 if (ofd.ShowDialog() == DialogResult.OK)
                 {
                     duongDanAnh = ofd.FileName;
-                    // Sử dụng phương thức này để không bị khóa file ảnh khi đang mở
                     using (var stream = new FileStream(duongDanAnh, FileMode.Open, FileAccess.Read))
                     {
                         picXeBus.Image = Image.FromStream(stream);

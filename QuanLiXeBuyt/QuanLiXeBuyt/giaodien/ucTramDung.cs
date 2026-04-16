@@ -152,24 +152,18 @@ namespace QuanLiXeBuyt.GiaoDien
             {
                 try
                 {
-                    // Tìm trạm cần sửa trong CSDL bằng ID đang chọn
                     var tram = db.Stops.Find(stopID_DangChon);
 
                     if (tram != null)
                     {
-                        // Cập nhật tên trạm
                         tram.StopName = txtTenTram.Text.Trim();
-
-                        // Chuyển đổi tọa độ từ string sang double
-                        // Dùng double.Parse vì CSDL hiện tại đã đổi sang kiểu DOUBLE
                         tram.Latitude = double.Parse(txtViDo.Text.Trim());
                         tram.Longitude = double.Parse(txtKinhDo.Text.Trim());
 
-                        // Lưu thay đổi vào SQL qua EF Core
                         db.SaveChanges();
 
                         MessageBox.Show("Cập nhật trạm thành công!");
-                        LoadData(); // Cập nhật lại GridView và bản đồ
+                        LoadData(); 
                     }
                 }
                 catch (FormatException)
@@ -222,7 +216,6 @@ namespace QuanLiXeBuyt.GiaoDien
 
                 dgvTramDung.DataSource = ketQua;
 
-                // 🔥 Cập nhật lại marker trên map
                 markersOverlay.Markers.Clear();
 
                 foreach (var tram in ketQua)
@@ -238,7 +231,6 @@ namespace QuanLiXeBuyt.GiaoDien
                     }
                 }
 
-                // 🔥 Zoom tới trạm đầu tiên
                 var first = ketQua.First();
                 if (first.Latitude.HasValue && first.Longitude.HasValue)
                 {
@@ -247,15 +239,13 @@ namespace QuanLiXeBuyt.GiaoDien
                 }
             }
         }
-
-        private void splitContainer1_Panel1_Paint(object sender, PaintEventArgs e)
-        {
-
-        }
-
         private void btnReload_Click(object sender, EventArgs e)
         {
             LoadData();
+        }
+        private void splitContainer1_Panel1_Paint(object sender, PaintEventArgs e)
+        {
+
         }
     }
 }

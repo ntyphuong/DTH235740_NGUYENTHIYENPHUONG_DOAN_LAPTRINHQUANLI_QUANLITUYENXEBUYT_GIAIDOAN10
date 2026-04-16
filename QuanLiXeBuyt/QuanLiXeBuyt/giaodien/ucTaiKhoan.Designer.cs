@@ -33,7 +33,6 @@
             btnReset1 = new Button();
             cboLoc = new ComboBox();
             btnLoc = new Button();
-            btnReset = new Button();
             label4 = new Label();
             label5 = new Label();
             label3 = new Label();
@@ -67,7 +66,6 @@
             splitContainer1.Panel1.Controls.Add(btnReset1);
             splitContainer1.Panel1.Controls.Add(cboLoc);
             splitContainer1.Panel1.Controls.Add(btnLoc);
-            splitContainer1.Panel1.Controls.Add(btnReset);
             splitContainer1.Panel1.Controls.Add(label4);
             splitContainer1.Panel1.Controls.Add(label5);
             splitContainer1.Panel1.Controls.Add(label3);
@@ -111,7 +109,7 @@
             // cboLoc
             // 
             cboLoc.FormattingEnabled = true;
-            cboLoc.Location = new Point(185, 863);
+            cboLoc.Location = new Point(176, 868);
             cboLoc.Margin = new Padding(3, 4, 3, 4);
             cboLoc.Name = "cboLoc";
             cboLoc.Size = new Size(223, 33);
@@ -119,20 +117,13 @@
             // 
             // btnLoc
             // 
-            btnLoc.Location = new Point(55, 863);
+            btnLoc.Location = new Point(46, 862);
             btnLoc.Name = "btnLoc";
             btnLoc.Size = new Size(79, 43);
             btnLoc.TabIndex = 30;
             btnLoc.Text = "Lọc";
             btnLoc.UseVisualStyleBackColor = true;
             btnLoc.Click += btnLoc_Click;
-            // 
-            // btnReset
-            // 
-            btnReset.Location = new Point(0, 0);
-            btnReset.Name = "btnReset";
-            btnReset.Size = new Size(75, 23);
-            btnReset.TabIndex = 32;
             // 
             // label4
             // 
@@ -174,7 +165,7 @@
             // 
             btnSuaNhanVien.Font = new Font("Microsoft Sans Serif", 8F, FontStyle.Bold, GraphicsUnit.Point, 0);
             btnSuaNhanVien.ForeColor = SystemColors.MenuHighlight;
-            btnSuaNhanVien.Location = new Point(325, 740);
+            btnSuaNhanVien.Location = new Point(316, 740);
             btnSuaNhanVien.Margin = new Padding(3, 4, 3, 4);
             btnSuaNhanVien.Name = "btnSuaNhanVien";
             btnSuaNhanVien.Size = new Size(83, 86);
@@ -187,7 +178,7 @@
             // 
             btnXoaNhanVien.Font = new Font("Microsoft Sans Serif", 8F, FontStyle.Bold, GraphicsUnit.Point, 0);
             btnXoaNhanVien.ForeColor = Color.Red;
-            btnXoaNhanVien.Location = new Point(185, 740);
+            btnXoaNhanVien.Location = new Point(176, 740);
             btnXoaNhanVien.Margin = new Padding(3, 4, 3, 4);
             btnXoaNhanVien.Name = "btnXoaNhanVien";
             btnXoaNhanVien.Size = new Size(83, 86);
@@ -199,7 +190,7 @@
             // btnThemNhanVien
             // 
             btnThemNhanVien.Font = new Font("Microsoft Sans Serif", 8F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            btnThemNhanVien.Location = new Point(51, 740);
+            btnThemNhanVien.Location = new Point(42, 740);
             btnThemNhanVien.Margin = new Padding(3, 4, 3, 4);
             btnThemNhanVien.Name = "btnThemNhanVien";
             btnThemNhanVien.Size = new Size(83, 86);
@@ -299,7 +290,6 @@
         private System.Windows.Forms.Label label3;
         private System.Windows.Forms.Label label2;
         private Button btnLoc;
-        private Button btnReset;
         private ComboBox cboLoc;
         private Button btnReset1;
         private Button btnReload;

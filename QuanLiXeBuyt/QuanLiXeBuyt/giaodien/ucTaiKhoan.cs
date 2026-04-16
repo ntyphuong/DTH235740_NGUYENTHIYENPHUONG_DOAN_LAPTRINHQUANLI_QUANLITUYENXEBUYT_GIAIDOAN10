@@ -1,10 +1,10 @@
-﻿using QuanLiXeBuyt.Models; // Sử dụng bộ Model mới
+﻿ using QuanLiXeBuyt.Models; 
 using QuanLiXeBuyt.NghiepVu;
 using System;
 using System.Collections.Generic;
 using System.Data;
 using System.Drawing;
-using System.Linq; // Cực kỳ quan trọng để dùng LINQ
+using System.Linq; 
 using System.Windows.Forms;
 
 namespace QuanLiXeBuyt.GiaoDien
@@ -26,7 +26,7 @@ namespace QuanLiXeBuyt.GiaoDien
                 var roles = db.Roles.ToList();
                 cboVaiTro.DataSource = roles;
                 cboVaiTro.DisplayMember = "RoleName";
-                cboVaiTro.ValueMember = "RoleId"; // Kiểm tra lại tên property trong Model (có thể là RoleId)
+                cboVaiTro.ValueMember = "RoleId"; 
             }
         }
 
@@ -48,7 +48,6 @@ namespace QuanLiXeBuyt.GiaoDien
 
                 dgvNhanVien.DataSource = dsNhanVien;
 
-                // Ẩn các cột ID
                 if (dgvNhanVien.Columns["UserId"] != null) dgvNhanVien.Columns["UserId"].Visible = false;
                 if (dgvNhanVien.Columns["RoleId"] != null) dgvNhanVien.Columns["RoleId"].Visible = false;
 
@@ -69,10 +68,7 @@ namespace QuanLiXeBuyt.GiaoDien
 
             using (var db = new BusContext())
             {
-                // Mã hóa mật khẩu
                 string passHashed = BCrypt.Net.BCrypt.HashPassword(txtMatKhau.Text.Trim());
-
-                // Tạo object User mới
                 User moi = new User
                 {
                     Username = txtTaiKhoan.Text.Trim(),
@@ -81,8 +77,8 @@ namespace QuanLiXeBuyt.GiaoDien
                     RoleId = (int)cboVaiTro.SelectedValue
                 };
 
-                db.Users.Add(moi); // Thêm vào tập hợp
-                db.SaveChanges(); // Lưu xuống Database
+                db.Users.Add(moi); 
+                db.SaveChanges(); 
 
                 MessageBox.Show("Thêm thành công rồi nè!");
                 LoadDataNhanVien();
@@ -118,8 +114,8 @@ namespace QuanLiXeBuyt.GiaoDien
                     var nv = db.Users.Find(nhanVienID_DangChon);
                     if (nv != null)
                     {
-                        db.Users.Remove(nv); // Xóa khỏi tập hợp
-                        db.SaveChanges();   // Tự động tạo câu lệnh DELETE
+                        db.Users.Remove(nv); 
+                        db.SaveChanges();   
 
                         MessageBox.Show("Xóa thành công!");
                         LoadDataNhanVien();
@@ -142,7 +138,6 @@ namespace QuanLiXeBuyt.GiaoDien
             {
                 using (var db = new BusContext())
                 {
-                    // Tìm nhân viên trong DB theo ID
                     var nv = db.Users.FirstOrDefault(u => u.UserId == nhanVienID_DangChon);
 
                     if (nv != null)
@@ -151,13 +146,12 @@ namespace QuanLiXeBuyt.GiaoDien
                         nv.FullName = txtHoTen.Text.Trim();
                         nv.RoleId = (int)cboVaiTro.SelectedValue;
 
-                        // Chỉ cập nhật mật khẩu nếu người dùng có nhập mới
                         if (!string.IsNullOrEmpty(txtMatKhau.Text))
                         {
                             nv.Password = BCrypt.Net.BCrypt.HashPassword(txtMatKhau.Text.Trim());
                         }
 
-                        db.SaveChanges(); // Tự động tạo câu lệnh UPDATE
+                        db.SaveChanges();
                         MessageBox.Show("Sửa thành công!");
                         LoadDataNhanVien();
                     }

@@ -31,7 +31,6 @@ namespace QuanLiXeBuyt.GiaoDien
 
             using (var db = new BusContext())
             {
-                // Truy vấn LINQ Join giữa bảng Tickets và TicketTypes
                 dsThongKe = (from t in db.Tickets
                              join tt in db.Tickettypes on t.TypeId equals tt.TypeId
                              where t.CreatedAt >= tuNgay && t.CreatedAt <= denNgay
@@ -43,11 +42,7 @@ namespace QuanLiXeBuyt.GiaoDien
                                  Price = tt.Price ?? 0,
                                  CreatedAt = t.CreatedAt ?? DateTime.Now
                              }).ToList();
-
-                // Đổ dữ liệu vào DataGridView
                 dgvDoanhThu.DataSource = dsThongKe;
-
-                // Tính toán bằng LINQ cực nhanh
                 int soVe = dsThongKe.Count;
                 decimal tongTien = dsThongKe.Sum(x => x.Price);
 
@@ -81,14 +76,14 @@ namespace QuanLiXeBuyt.GiaoDien
                 {
                     ExcelWorksheet ws = package.Workbook.Worksheets.Add("DoanhThu");
 
-                    // TIÊU ĐỀ
+                    
                     ws.Cells["A1"].Value = "BÁO CÁO DOANH THU";
                     ws.Cells["A1:D1"].Merge = true;
                     ws.Cells["A1"].Style.Font.Size = 16;
                     ws.Cells["A1"].Style.Font.Bold = true;
                     ws.Cells["A1"].Style.HorizontalAlignment = ExcelHorizontalAlignment.Center;
 
-                    // HEADER TABLE
+                    
                     ws.Cells["A4"].Value = "Mã vé";
                     ws.Cells["B4"].Value = "Loại vé";
                     ws.Cells["C4"].Value = "Giá vé";
@@ -101,7 +96,7 @@ namespace QuanLiXeBuyt.GiaoDien
                         range.Style.Fill.BackgroundColor.SetColor(Color.LightGray);
                     }
 
-                    // GHI DỮ LIỆU TỪ LIST (Không cần dùng DataTable nữa)
+
                     int row = 5;
                     foreach (var item in dsThongKe)
                     {
@@ -111,8 +106,8 @@ namespace QuanLiXeBuyt.GiaoDien
                         ws.Cells[row, 4].Value = item.CreatedAt.ToString("dd/MM/yyyy HH:mm");
                         row++;
                     }
-
-                    // TỔNG KẾT
+                    
+                    
                     ws.Cells[row + 1, 2].Value = "Tổng số vé:";
                     ws.Cells[row + 1, 3].Value = dsThongKe.Count;
 

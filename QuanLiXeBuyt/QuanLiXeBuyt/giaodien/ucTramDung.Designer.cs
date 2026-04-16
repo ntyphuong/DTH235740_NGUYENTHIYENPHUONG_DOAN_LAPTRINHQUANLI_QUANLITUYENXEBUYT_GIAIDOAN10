@@ -29,27 +29,31 @@
         private void InitializeComponent()
         {
             splitContainer1 = new SplitContainer();
-            txtTimKiem = new TextBox();
-            btnTimKiem = new Button();
-            btnReset = new Button();
-            txtKinhDo = new TextBox();
-            txtViDo = new TextBox();
-            txtTenTram = new TextBox();
-            btnSuaTram = new Button();
-            btnXoaTram = new Button();
-            btnThemTram = new Button();
-            label4 = new Label();
-            label3 = new Label();
-            label2 = new Label();
-            label1 = new Label();
+            panel2 = new Panel();
             dgvTramDung = new DataGridView();
-            mapTram = new GMap.NET.WindowsForms.GMapControl();
+            panel1 = new Panel();
+            label1 = new Label();
             btnReload = new Button();
+            label2 = new Label();
+            txtTimKiem = new TextBox();
+            label3 = new Label();
+            btnTimKiem = new Button();
+            label4 = new Label();
+            btnReset = new Button();
+            btnThemTram = new Button();
+            txtKinhDo = new TextBox();
+            btnXoaTram = new Button();
+            txtViDo = new TextBox();
+            btnSuaTram = new Button();
+            txtTenTram = new TextBox();
+            mapTram = new GMap.NET.WindowsForms.GMapControl();
             ((System.ComponentModel.ISupportInitialize)splitContainer1).BeginInit();
             splitContainer1.Panel1.SuspendLayout();
             splitContainer1.Panel2.SuspendLayout();
             splitContainer1.SuspendLayout();
+            panel2.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)dgvTramDung).BeginInit();
+            panel1.SuspendLayout();
             SuspendLayout();
             // 
             // splitContainer1
@@ -61,21 +65,8 @@
             // 
             // splitContainer1.Panel1
             // 
-            splitContainer1.Panel1.Controls.Add(btnReload);
-            splitContainer1.Panel1.Controls.Add(txtTimKiem);
-            splitContainer1.Panel1.Controls.Add(btnTimKiem);
-            splitContainer1.Panel1.Controls.Add(btnReset);
-            splitContainer1.Panel1.Controls.Add(txtKinhDo);
-            splitContainer1.Panel1.Controls.Add(txtViDo);
-            splitContainer1.Panel1.Controls.Add(txtTenTram);
-            splitContainer1.Panel1.Controls.Add(btnSuaTram);
-            splitContainer1.Panel1.Controls.Add(btnXoaTram);
-            splitContainer1.Panel1.Controls.Add(btnThemTram);
-            splitContainer1.Panel1.Controls.Add(label4);
-            splitContainer1.Panel1.Controls.Add(label3);
-            splitContainer1.Panel1.Controls.Add(label2);
-            splitContainer1.Panel1.Controls.Add(label1);
-            splitContainer1.Panel1.Controls.Add(dgvTramDung);
+            splitContainer1.Panel1.Controls.Add(panel2);
+            splitContainer1.Panel1.Controls.Add(panel1);
             splitContainer1.Panel1.Paint += splitContainer1_Panel1_Paint;
             // 
             // splitContainer1.Panel2
@@ -86,16 +77,100 @@
             splitContainer1.SplitterWidth = 5;
             splitContainer1.TabIndex = 0;
             // 
+            // panel2
+            // 
+            panel2.Anchor = AnchorStyles.Left | AnchorStyles.Right;
+            panel2.Controls.Add(dgvTramDung);
+            panel2.Location = new Point(3, 505);
+            panel2.Name = "panel2";
+            panel2.Size = new Size(437, 492);
+            panel2.TabIndex = 34;
+            // 
+            // dgvTramDung
+            // 
+            dgvTramDung.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            dgvTramDung.Dock = DockStyle.Fill;
+            dgvTramDung.Location = new Point(0, 0);
+            dgvTramDung.Margin = new Padding(3, 4, 3, 4);
+            dgvTramDung.Name = "dgvTramDung";
+            dgvTramDung.RowHeadersWidth = 62;
+            dgvTramDung.RowTemplate.Height = 28;
+            dgvTramDung.Size = new Size(437, 492);
+            dgvTramDung.TabIndex = 0;
+            dgvTramDung.CellContentClick += dgvTramDung_CellContentClick;
+            // 
+            // panel1
+            // 
+            panel1.Controls.Add(label1);
+            panel1.Controls.Add(btnReload);
+            panel1.Controls.Add(label2);
+            panel1.Controls.Add(txtTimKiem);
+            panel1.Controls.Add(label3);
+            panel1.Controls.Add(btnTimKiem);
+            panel1.Controls.Add(label4);
+            panel1.Controls.Add(btnReset);
+            panel1.Controls.Add(btnThemTram);
+            panel1.Controls.Add(txtKinhDo);
+            panel1.Controls.Add(btnXoaTram);
+            panel1.Controls.Add(txtViDo);
+            panel1.Controls.Add(btnSuaTram);
+            panel1.Controls.Add(txtTenTram);
+            panel1.Location = new Point(3, 3);
+            panel1.Name = "panel1";
+            panel1.Size = new Size(439, 496);
+            panel1.TabIndex = 33;
+            // 
+            // label1
+            // 
+            label1.AutoSize = true;
+            label1.FlatStyle = FlatStyle.Flat;
+            label1.Font = new Font("Times New Roman", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            label1.ForeColor = SystemColors.Highlight;
+            label1.Location = new Point(128, 16);
+            label1.Name = "label1";
+            label1.Size = new Size(161, 26);
+            label1.TabIndex = 1;
+            label1.Text = "TRẠM DỪNG";
+            label1.TextAlign = ContentAlignment.MiddleCenter;
+            // 
+            // btnReload
+            // 
+            btnReload.Location = new Point(271, 450);
+            btnReload.Name = "btnReload";
+            btnReload.Size = new Size(112, 34);
+            btnReload.TabIndex = 32;
+            btnReload.Text = "Reload";
+            btnReload.UseVisualStyleBackColor = true;
+            btnReload.Click += btnReload_Click;
+            // 
+            // label2
+            // 
+            label2.AutoSize = true;
+            label2.Location = new Point(25, 93);
+            label2.Name = "label2";
+            label2.Size = new Size(84, 25);
+            label2.TabIndex = 2;
+            label2.Text = "Tên trạm:";
+            // 
             // txtTimKiem
             // 
-            txtTimKiem.Location = new Point(200, 414);
+            txtTimKiem.Location = new Point(203, 401);
             txtTimKiem.Name = "txtTimKiem";
             txtTimKiem.Size = new Size(180, 31);
             txtTimKiem.TabIndex = 31;
             // 
+            // label3
+            // 
+            label3.AutoSize = true;
+            label3.Location = new Point(25, 149);
+            label3.Name = "label3";
+            label3.Size = new Size(59, 25);
+            label3.TabIndex = 3;
+            label3.Text = "Vĩ độ:";
+            // 
             // btnTimKiem
             // 
-            btnTimKiem.Location = new Point(33, 411);
+            btnTimKiem.Location = new Point(36, 398);
             btnTimKiem.Name = "btnTimKiem";
             btnTimKiem.Size = new Size(142, 34);
             btnTimKiem.TabIndex = 30;
@@ -103,9 +178,18 @@
             btnTimKiem.UseVisualStyleBackColor = true;
             btnTimKiem.Click += btnTimKiem_Click;
             // 
+            // label4
+            // 
+            label4.AutoSize = true;
+            label4.Location = new Point(25, 218);
+            label4.Name = "label4";
+            label4.Size = new Size(77, 25);
+            label4.TabIndex = 4;
+            label4.Text = "Kinh độ:";
+            // 
             // btnReset
             // 
-            btnReset.Location = new Point(33, 463);
+            btnReset.Location = new Point(36, 450);
             btnReset.Name = "btnReset";
             btnReset.Size = new Size(112, 34);
             btnReset.TabIndex = 29;
@@ -113,60 +197,10 @@
             btnReset.UseVisualStyleBackColor = true;
             btnReset.Click += btnReset_Click;
             // 
-            // txtKinhDo
-            // 
-            txtKinhDo.Location = new Point(112, 227);
-            txtKinhDo.Margin = new Padding(3, 4, 3, 4);
-            txtKinhDo.Name = "txtKinhDo";
-            txtKinhDo.Size = new Size(282, 31);
-            txtKinhDo.TabIndex = 10;
-            // 
-            // txtViDo
-            // 
-            txtViDo.Location = new Point(112, 162);
-            txtViDo.Margin = new Padding(3, 4, 3, 4);
-            txtViDo.Name = "txtViDo";
-            txtViDo.Size = new Size(282, 31);
-            txtViDo.TabIndex = 9;
-            // 
-            // txtTenTram
-            // 
-            txtTenTram.Location = new Point(112, 102);
-            txtTenTram.Margin = new Padding(3, 4, 3, 4);
-            txtTenTram.Name = "txtTenTram";
-            txtTenTram.Size = new Size(282, 31);
-            txtTenTram.TabIndex = 8;
-            // 
-            // btnSuaTram
-            // 
-            btnSuaTram.Font = new Font("Microsoft Sans Serif", 8F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            btnSuaTram.ForeColor = SystemColors.MenuHighlight;
-            btnSuaTram.Location = new Point(307, 303);
-            btnSuaTram.Margin = new Padding(3, 4, 3, 4);
-            btnSuaTram.Name = "btnSuaTram";
-            btnSuaTram.Size = new Size(83, 87);
-            btnSuaTram.TabIndex = 7;
-            btnSuaTram.Text = "Sửa trạm";
-            btnSuaTram.UseVisualStyleBackColor = true;
-            btnSuaTram.Click += btnSuaTram_Click;
-            // 
-            // btnXoaTram
-            // 
-            btnXoaTram.Font = new Font("Microsoft Sans Serif", 8F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            btnXoaTram.ForeColor = Color.Red;
-            btnXoaTram.Location = new Point(167, 303);
-            btnXoaTram.Margin = new Padding(3, 4, 3, 4);
-            btnXoaTram.Name = "btnXoaTram";
-            btnXoaTram.Size = new Size(83, 87);
-            btnXoaTram.TabIndex = 6;
-            btnXoaTram.Text = "Xóa trạm";
-            btnXoaTram.UseVisualStyleBackColor = true;
-            btnXoaTram.Click += btnXoaTram_Click;
-            // 
             // btnThemTram
             // 
             btnThemTram.Font = new Font("Microsoft Sans Serif", 8F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            btnThemTram.Location = new Point(33, 303);
+            btnThemTram.Location = new Point(36, 290);
             btnThemTram.Margin = new Padding(3, 4, 3, 4);
             btnThemTram.Name = "btnThemTram";
             btnThemTram.Size = new Size(83, 87);
@@ -175,55 +209,55 @@
             btnThemTram.UseVisualStyleBackColor = true;
             btnThemTram.Click += btnThemTram_Click;
             // 
-            // label4
+            // txtKinhDo
             // 
-            label4.AutoSize = true;
-            label4.Location = new Point(22, 231);
-            label4.Name = "label4";
-            label4.Size = new Size(77, 25);
-            label4.TabIndex = 4;
-            label4.Text = "Kinh độ:";
+            txtKinhDo.Location = new Point(115, 214);
+            txtKinhDo.Margin = new Padding(3, 4, 3, 4);
+            txtKinhDo.Name = "txtKinhDo";
+            txtKinhDo.Size = new Size(282, 31);
+            txtKinhDo.TabIndex = 10;
             // 
-            // label3
+            // btnXoaTram
             // 
-            label3.AutoSize = true;
-            label3.Location = new Point(22, 162);
-            label3.Name = "label3";
-            label3.Size = new Size(59, 25);
-            label3.TabIndex = 3;
-            label3.Text = "Vĩ độ:";
+            btnXoaTram.Font = new Font("Microsoft Sans Serif", 8F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            btnXoaTram.ForeColor = Color.Red;
+            btnXoaTram.Location = new Point(170, 290);
+            btnXoaTram.Margin = new Padding(3, 4, 3, 4);
+            btnXoaTram.Name = "btnXoaTram";
+            btnXoaTram.Size = new Size(83, 87);
+            btnXoaTram.TabIndex = 6;
+            btnXoaTram.Text = "Xóa trạm";
+            btnXoaTram.UseVisualStyleBackColor = true;
+            btnXoaTram.Click += btnXoaTram_Click;
             // 
-            // label2
+            // txtViDo
             // 
-            label2.AutoSize = true;
-            label2.Location = new Point(22, 106);
-            label2.Name = "label2";
-            label2.Size = new Size(84, 25);
-            label2.TabIndex = 2;
-            label2.Text = "Tên trạm:";
+            txtViDo.Location = new Point(115, 149);
+            txtViDo.Margin = new Padding(3, 4, 3, 4);
+            txtViDo.Name = "txtViDo";
+            txtViDo.Size = new Size(282, 31);
+            txtViDo.TabIndex = 9;
             // 
-            // label1
+            // btnSuaTram
             // 
-            label1.AutoSize = true;
-            label1.Font = new Font("Times New Roman", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label1.ForeColor = SystemColors.Highlight;
-            label1.Location = new Point(125, 29);
-            label1.Name = "label1";
-            label1.Size = new Size(161, 26);
-            label1.TabIndex = 1;
-            label1.Text = "TRẠM DỪNG";
+            btnSuaTram.Font = new Font("Microsoft Sans Serif", 8F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            btnSuaTram.ForeColor = SystemColors.MenuHighlight;
+            btnSuaTram.Location = new Point(310, 290);
+            btnSuaTram.Margin = new Padding(3, 4, 3, 4);
+            btnSuaTram.Name = "btnSuaTram";
+            btnSuaTram.Size = new Size(83, 87);
+            btnSuaTram.TabIndex = 7;
+            btnSuaTram.Text = "Sửa trạm";
+            btnSuaTram.UseVisualStyleBackColor = true;
+            btnSuaTram.Click += btnSuaTram_Click;
             // 
-            // dgvTramDung
+            // txtTenTram
             // 
-            dgvTramDung.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dgvTramDung.Location = new Point(3, 504);
-            dgvTramDung.Margin = new Padding(3, 4, 3, 4);
-            dgvTramDung.Name = "dgvTramDung";
-            dgvTramDung.RowHeadersWidth = 62;
-            dgvTramDung.RowTemplate.Height = 28;
-            dgvTramDung.Size = new Size(442, 494);
-            dgvTramDung.TabIndex = 0;
-            dgvTramDung.CellContentClick += dgvTramDung_CellContentClick;
+            txtTenTram.Location = new Point(115, 89);
+            txtTenTram.Margin = new Padding(3, 4, 3, 4);
+            txtTenTram.Name = "txtTenTram";
+            txtTenTram.Size = new Size(282, 31);
+            txtTenTram.TabIndex = 8;
             // 
             // mapTram
             // 
@@ -253,16 +287,6 @@
             mapTram.TabIndex = 0;
             mapTram.Zoom = 0D;
             // 
-            // btnReload
-            // 
-            btnReload.Location = new Point(268, 463);
-            btnReload.Name = "btnReload";
-            btnReload.Size = new Size(112, 34);
-            btnReload.TabIndex = 32;
-            btnReload.Text = "Reload";
-            btnReload.UseVisualStyleBackColor = true;
-            btnReload.Click += btnReload_Click;
-            // 
             // ucTramDung
             // 
             AutoScaleDimensions = new SizeF(10F, 25F);
@@ -272,11 +296,13 @@
             Name = "ucTramDung";
             Size = new Size(1333, 1000);
             splitContainer1.Panel1.ResumeLayout(false);
-            splitContainer1.Panel1.PerformLayout();
             splitContainer1.Panel2.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)splitContainer1).EndInit();
             splitContainer1.ResumeLayout(false);
+            panel2.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)dgvTramDung).EndInit();
+            panel1.ResumeLayout(false);
+            panel1.PerformLayout();
             ResumeLayout(false);
 
         }
@@ -300,5 +326,7 @@
         private Button btnTimKiem;
         private Button btnReset;
         private Button btnReload;
+        private Panel panel2;
+        private Panel panel1;
     }
 }

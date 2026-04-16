@@ -10,7 +10,6 @@ namespace QuanLiXeBuyt.Report
 {
     public partial class frmThongKe : Form
     {
-        // 🔥 Lưu dữ liệu để filter
         DataTable dtTuyen = new DataTable();
 
         public frmThongKe()
@@ -33,7 +32,6 @@ namespace QuanLiXeBuyt.Report
                 GiaVe = r.BaseFare ?? 0
             }).ToList();
 
-            // 🔥 Đổ vào DataTable
             dtTuyen.Columns.Add("MaTuyen");
             dtTuyen.Columns.Add("TenTuyen");
             dtTuyen.Columns.Add("DiemDau");
@@ -44,12 +42,9 @@ namespace QuanLiXeBuyt.Report
             {
                 dtTuyen.Rows.Add(row.MaTuyen, row.TenTuyen, row.DiemDau, row.DiemCuoi, row.GiaVe);
             }
-
-            // Load report lần đầu
             LoadReport(dtTuyen);
         }
 
-        // 🔥 Hàm load report
         void LoadReport(DataTable data)
         {
             reportViewer1.LocalReport.DataSources.Clear();

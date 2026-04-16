@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("QuanLiXeBuyt")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+820a5f901c8e8415af49cfb7b0d5893c0ee9ed06")]
 [assembly: System.Reflection.AssemblyProductAttribute("QuanLiXeBuyt")]
 [assembly: System.Reflection.AssemblyTitleAttribute("QuanLiXeBuyt")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

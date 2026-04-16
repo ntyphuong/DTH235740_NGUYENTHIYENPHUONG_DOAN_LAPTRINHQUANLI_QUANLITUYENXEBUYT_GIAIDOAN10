@@ -32,6 +32,7 @@
             panel2 = new Panel();
             dgvTuyenXe = new DataGridView();
             panel1 = new Panel();
+            bttnReload = new Button();
             txtTimKiem = new TextBox();
             btnTimKiem = new Button();
             btnReset = new Button();
@@ -50,7 +51,6 @@
             label2 = new Label();
             label1 = new Label();
             mapTuyen = new GMap.NET.WindowsForms.GMapControl();
-            bttnReload = new Button();
             ((System.ComponentModel.ISupportInitialize)splitContainer1).BeginInit();
             splitContainer1.Panel1.SuspendLayout();
             splitContainer1.Panel2.SuspendLayout();
@@ -75,18 +75,19 @@
             // splitContainer1.Panel2
             // 
             splitContainer1.Panel2.Controls.Add(mapTuyen);
-            splitContainer1.Size = new Size(1667, 1154);
-            splitContainer1.SplitterDistance = 553;
+            splitContainer1.Size = new Size(1800, 1160);
+            splitContainer1.SplitterDistance = 597;
             splitContainer1.SplitterWidth = 7;
             splitContainer1.TabIndex = 0;
             // 
             // panel2
             // 
             panel2.Controls.Add(dgvTuyenXe);
-            panel2.Location = new Point(4, 544);
+            panel2.Dock = DockStyle.Bottom;
+            panel2.Location = new Point(0, 546);
             panel2.Margin = new Padding(4, 6, 4, 6);
             panel2.Name = "panel2";
-            panel2.Size = new Size(544, 604);
+            panel2.Size = new Size(597, 614);
             panel2.TabIndex = 1;
             // 
             // dgvTuyenXe
@@ -98,7 +99,7 @@
             dgvTuyenXe.Name = "dgvTuyenXe";
             dgvTuyenXe.RowHeadersWidth = 62;
             dgvTuyenXe.RowTemplate.Height = 28;
-            dgvTuyenXe.Size = new Size(544, 604);
+            dgvTuyenXe.Size = new Size(597, 614);
             dgvTuyenXe.TabIndex = 0;
             dgvTuyenXe.CellContentClick += dgvTuyenXe_CellClick;
             // 
@@ -122,22 +123,33 @@
             panel1.Controls.Add(label3);
             panel1.Controls.Add(label2);
             panel1.Controls.Add(label1);
-            panel1.Location = new Point(4, 6);
+            panel1.Dock = DockStyle.Fill;
+            panel1.Location = new Point(0, 0);
             panel1.Margin = new Padding(4, 6, 4, 6);
             panel1.Name = "panel1";
-            panel1.Size = new Size(544, 528);
+            panel1.Size = new Size(597, 1160);
             panel1.TabIndex = 0;
+            // 
+            // bttnReload
+            // 
+            bttnReload.Location = new Point(428, 470);
+            bttnReload.Name = "bttnReload";
+            bttnReload.Size = new Size(112, 34);
+            bttnReload.TabIndex = 29;
+            bttnReload.Text = "Reload";
+            bttnReload.UseVisualStyleBackColor = true;
+            bttnReload.Click += bttnReload_Click;
             // 
             // txtTimKiem
             // 
-            txtTimKiem.Location = new Point(193, 432);
+            txtTimKiem.Location = new Point(210, 423);
             txtTimKiem.Name = "txtTimKiem";
             txtTimKiem.Size = new Size(180, 31);
             txtTimKiem.TabIndex = 28;
             // 
             // btnTimKiem
             // 
-            btnTimKiem.Location = new Point(26, 429);
+            btnTimKiem.Location = new Point(43, 420);
             btnTimKiem.Name = "btnTimKiem";
             btnTimKiem.Size = new Size(142, 34);
             btnTimKiem.TabIndex = 27;
@@ -147,7 +159,7 @@
             // 
             // btnReset
             // 
-            btnReset.Location = new Point(411, 429);
+            btnReset.Location = new Point(428, 420);
             btnReset.Name = "btnReset";
             btnReset.Size = new Size(112, 34);
             btnReset.TabIndex = 26;
@@ -159,7 +171,7 @@
             // 
             btnThongKe.Font = new Font("Microsoft Sans Serif", 8F, FontStyle.Bold, GraphicsUnit.Point, 0);
             btnThongKe.ForeColor = SystemColors.GrayText;
-            btnThongKe.Location = new Point(440, 323);
+            btnThongKe.Location = new Point(457, 314);
             btnThongKe.Margin = new Padding(3, 4, 3, 4);
             btnThongKe.Name = "btnThongKe";
             btnThongKe.Size = new Size(83, 86);
@@ -170,7 +182,7 @@
             // 
             // txtMaTuyen
             // 
-            txtMaTuyen.Location = new Point(180, 214);
+            txtMaTuyen.Location = new Point(197, 205);
             txtMaTuyen.Margin = new Padding(3, 4, 3, 4);
             txtMaTuyen.Name = "txtMaTuyen";
             txtMaTuyen.Size = new Size(282, 31);
@@ -179,7 +191,7 @@
             // label5
             // 
             label5.AutoSize = true;
-            label5.Location = new Point(26, 214);
+            label5.Location = new Point(43, 205);
             label5.Name = "label5";
             label5.Size = new Size(95, 25);
             label5.TabIndex = 23;
@@ -188,7 +200,7 @@
             // label4
             // 
             label4.AutoSize = true;
-            label4.Location = new Point(26, 269);
+            label4.Location = new Point(43, 260);
             label4.Name = "label4";
             label4.Size = new Size(107, 25);
             label4.TabIndex = 22;
@@ -197,7 +209,7 @@
             // cboTramCuoi
             // 
             cboTramCuoi.FormattingEnabled = true;
-            cboTramCuoi.Location = new Point(327, 265);
+            cboTramCuoi.Location = new Point(344, 256);
             cboTramCuoi.Margin = new Padding(3, 4, 3, 4);
             cboTramCuoi.Name = "cboTramCuoi";
             cboTramCuoi.Size = new Size(134, 33);
@@ -206,7 +218,7 @@
             // cboTramDau
             // 
             cboTramDau.FormattingEnabled = true;
-            cboTramDau.Location = new Point(180, 265);
+            cboTramDau.Location = new Point(197, 256);
             cboTramDau.Margin = new Padding(3, 4, 3, 4);
             cboTramDau.Name = "cboTramDau";
             cboTramDau.Size = new Size(134, 33);
@@ -215,7 +227,7 @@
             // 
             // txtGiaVe
             // 
-            txtGiaVe.Location = new Point(180, 151);
+            txtGiaVe.Location = new Point(197, 142);
             txtGiaVe.Margin = new Padding(3, 4, 3, 4);
             txtGiaVe.Name = "txtGiaVe";
             txtGiaVe.Size = new Size(282, 31);
@@ -223,7 +235,7 @@
             // 
             // txtTenTuyen
             // 
-            txtTenTuyen.Location = new Point(180, 91);
+            txtTenTuyen.Location = new Point(197, 82);
             txtTenTuyen.Margin = new Padding(3, 4, 3, 4);
             txtTenTuyen.Name = "txtTenTuyen";
             txtTenTuyen.Size = new Size(282, 31);
@@ -233,7 +245,7 @@
             // 
             btnSuaTram.Font = new Font("Microsoft Sans Serif", 8F, FontStyle.Bold, GraphicsUnit.Point, 0);
             btnSuaTram.ForeColor = SystemColors.MenuHighlight;
-            btnSuaTram.Location = new Point(303, 323);
+            btnSuaTram.Location = new Point(320, 314);
             btnSuaTram.Margin = new Padding(3, 4, 3, 4);
             btnSuaTram.Name = "btnSuaTram";
             btnSuaTram.Size = new Size(83, 86);
@@ -246,7 +258,7 @@
             // 
             btnXoaTram.Font = new Font("Microsoft Sans Serif", 8F, FontStyle.Bold, GraphicsUnit.Point, 0);
             btnXoaTram.ForeColor = Color.Red;
-            btnXoaTram.Location = new Point(165, 323);
+            btnXoaTram.Location = new Point(182, 314);
             btnXoaTram.Margin = new Padding(3, 4, 3, 4);
             btnXoaTram.Name = "btnXoaTram";
             btnXoaTram.Size = new Size(83, 86);
@@ -258,7 +270,7 @@
             // btnThemTram
             // 
             btnThemTram.Font = new Font("Microsoft Sans Serif", 8F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            btnThemTram.Location = new Point(26, 323);
+            btnThemTram.Location = new Point(43, 314);
             btnThemTram.Margin = new Padding(3, 4, 3, 4);
             btnThemTram.Name = "btnThemTram";
             btnThemTram.Size = new Size(83, 86);
@@ -270,7 +282,7 @@
             // label3
             // 
             label3.AutoSize = true;
-            label3.Location = new Point(26, 151);
+            label3.Location = new Point(43, 142);
             label3.Name = "label3";
             label3.Size = new Size(69, 25);
             label3.TabIndex = 13;
@@ -279,7 +291,7 @@
             // label2
             // 
             label2.AutoSize = true;
-            label2.Location = new Point(26, 91);
+            label2.Location = new Point(43, 82);
             label2.Name = "label2";
             label2.Size = new Size(91, 25);
             label2.TabIndex = 12;
@@ -290,11 +302,11 @@
             label1.AutoSize = true;
             label1.Font = new Font("Times New Roman", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
             label1.ForeColor = SystemColors.Highlight;
-            label1.Location = new Point(193, 17);
+            label1.Location = new Point(193, 23);
             label1.Name = "label1";
-            label1.Size = new Size(132, 26);
+            label1.Size = new Size(239, 26);
             label1.TabIndex = 11;
-            label1.Text = "TUYẾN XE";
+            label1.Text = "QUẢN LÍ TUYẾN XE";
             // 
             // mapTuyen
             // 
@@ -320,19 +332,9 @@
             mapTuyen.ScaleMode = GMap.NET.WindowsForms.ScaleModes.Integer;
             mapTuyen.SelectedAreaFillColor = Color.FromArgb(33, 65, 105, 225);
             mapTuyen.ShowTileGridLines = false;
-            mapTuyen.Size = new Size(1107, 1154);
+            mapTuyen.Size = new Size(1196, 1160);
             mapTuyen.TabIndex = 0;
             mapTuyen.Zoom = 0D;
-            // 
-            // bttnReload
-            // 
-            bttnReload.Location = new Point(411, 479);
-            bttnReload.Name = "bttnReload";
-            bttnReload.Size = new Size(112, 34);
-            bttnReload.TabIndex = 29;
-            bttnReload.Text = "Reload";
-            bttnReload.UseVisualStyleBackColor = true;
-            bttnReload.Click += bttnReload_Click;
             // 
             // ucTuyenXe
             // 
@@ -341,7 +343,7 @@
             Controls.Add(splitContainer1);
             Margin = new Padding(4, 6, 4, 6);
             Name = "ucTuyenXe";
-            Size = new Size(1667, 1154);
+            Size = new Size(1800, 1160);
             splitContainer1.Panel1.ResumeLayout(false);
             splitContainer1.Panel2.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)splitContainer1).EndInit();

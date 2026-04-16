@@ -36,34 +36,37 @@
             btnReset = new Button();
             label1 = new Label();
             label2 = new Label();
+            label3 = new Label();
+            panel1 = new Panel();
+            panel1.SuspendLayout();
             SuspendLayout();
             // 
             // reportViewer1
             // 
-            reportViewer1.Dock = DockStyle.Bottom;
-            reportViewer1.Location = new Point(0, 142);
+            reportViewer1.Dock = DockStyle.Fill;
+            reportViewer1.Location = new Point(0, 0);
             reportViewer1.Name = "reportViewer1";
             reportViewer1.ServerReport.BearerToken = null;
-            reportViewer1.Size = new Size(978, 602);
+            reportViewer1.Size = new Size(978, 744);
             reportViewer1.TabIndex = 0;
             // 
             // txtMin
             // 
-            txtMin.Location = new Point(97, 43);
+            txtMin.Location = new Point(130, 53);
             txtMin.Name = "txtMin";
             txtMin.Size = new Size(151, 31);
             txtMin.TabIndex = 1;
             // 
             // txtMax
             // 
-            txtMax.Location = new Point(344, 43);
+            txtMax.Location = new Point(412, 53);
             txtMax.Name = "txtMax";
             txtMax.Size = new Size(151, 31);
             txtMax.TabIndex = 2;
             // 
             // btnLoc
             // 
-            btnLoc.Location = new Point(552, 43);
+            btnLoc.Location = new Point(620, 53);
             btnLoc.Name = "btnLoc";
             btnLoc.Size = new Size(112, 34);
             btnLoc.TabIndex = 4;
@@ -73,7 +76,7 @@
             // 
             // btnPDF
             // 
-            btnPDF.Location = new Point(700, 43);
+            btnPDF.Location = new Point(738, 51);
             btnPDF.Name = "btnPDF";
             btnPDF.Size = new Size(112, 34);
             btnPDF.TabIndex = 5;
@@ -83,7 +86,7 @@
             // 
             // btnReset
             // 
-            btnReset.Location = new Point(854, 43);
+            btnReset.Location = new Point(856, 53);
             btnReset.Name = "btnReset";
             btnReset.Size = new Size(112, 34);
             btnReset.TabIndex = 6;
@@ -94,7 +97,7 @@
             // label1
             // 
             label1.AutoSize = true;
-            label1.Location = new Point(12, 43);
+            label1.Location = new Point(27, 53);
             label1.Name = "label1";
             label1.Size = new Size(63, 25);
             label1.TabIndex = 7;
@@ -103,31 +106,58 @@
             // label2
             // 
             label2.AutoSize = true;
-            label2.Location = new Point(266, 46);
+            label2.Location = new Point(322, 53);
             label2.Name = "label2";
             label2.Size = new Size(48, 25);
             label2.TabIndex = 8;
             label2.Text = "Đến:";
             // 
+            // label3
+            // 
+            label3.AutoSize = true;
+            label3.FlatStyle = FlatStyle.Flat;
+            label3.Font = new Font("Times New Roman", 16F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            label3.ForeColor = SystemColors.Highlight;
+            label3.Location = new Point(313, 9);
+            label3.Name = "label3";
+            label3.Size = new Size(366, 36);
+            label3.TabIndex = 9;
+            label3.Text = "THỐNG KÊ TUYẾN XE ";
+            label3.TextAlign = ContentAlignment.MiddleCenter;
+            // 
+            // panel1
+            // 
+            panel1.Controls.Add(label3);
+            panel1.Controls.Add(btnReset);
+            panel1.Controls.Add(label2);
+            panel1.Controls.Add(btnPDF);
+            panel1.Controls.Add(label1);
+            panel1.Controls.Add(btnLoc);
+            panel1.Controls.Add(txtMin);
+            panel1.Controls.Add(txtMax);
+            panel1.Dock = DockStyle.Top;
+            panel1.Location = new Point(0, 0);
+            panel1.Name = "panel1";
+            panel1.Size = new Size(978, 97);
+            panel1.TabIndex = 10;
+            // 
             // frmThongKe
             // 
             AutoScaleDimensions = new SizeF(10F, 25F);
             AutoScaleMode = AutoScaleMode.Font;
+            AutoSize = true;
+            BackColor = Color.FromArgb(224, 224, 224);
             ClientSize = new Size(978, 744);
-            Controls.Add(label2);
-            Controls.Add(label1);
-            Controls.Add(btnReset);
-            Controls.Add(btnPDF);
-            Controls.Add(btnLoc);
-            Controls.Add(txtMax);
-            Controls.Add(txtMin);
+            Controls.Add(panel1);
             Controls.Add(reportViewer1);
             Name = "frmThongKe";
             StartPosition = FormStartPosition.CenterScreen;
             Text = "Thống kê";
+            WindowState = FormWindowState.Maximized;
             Load += frmThongKe_Load;
+            panel1.ResumeLayout(false);
+            panel1.PerformLayout();
             ResumeLayout(false);
-            PerformLayout();
         }
 
         #endregion
@@ -140,5 +170,7 @@
         private Button btnReset;
         private Label label1;
         private Label label2;
+        private Label label3;
+        private Panel panel1;
     }
 }
